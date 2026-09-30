@@ -1,0 +1,1 @@
+When writing long code files, modularize functions across multiple smaller files or write scaffolding first rather than generating multi-thousand-line single files in one pass.
