@@ -2,6 +2,8 @@
 Utility functions and helper classes for Fantasy Football AI Advisor
 """
 
+from typing import Dict, List, Optional
+
 class WeatherHelper:
     """Helper class for weather-related calculations and data processing"""
     
