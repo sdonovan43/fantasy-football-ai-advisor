@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Football AI Advisor Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        h1 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        
+        .generated-date {
+            background: #2a5298;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 0.9em;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        
+        <div class="dashboard">
+            <div class="card">
+                <h2>📊 Team Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">125.5</div>
+                        <div class="stat-label">Projected Points</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">#10</div>
+                        <div class="stat-label">Weekly Ranking</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="trend-indicator">📈 Up</div>
+                        <div class="stat-label">Performance Trend</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">85%</div>
+                        <div class="stat-label">Confidence Level</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>🎯 Weekly Analysis</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 85%"></div>
+                </div>
+                <p>Your team is projected to perform well this week with solid matchups.</p>
+            </div>
+        </div>
+        
+        <div class="card matchup-card">
+            <h2>📋 Matchup Analysis</h2>
+            
+            <div class="matchup-header">
+                <div class="opponent-name">VS Team A</div>
+                <div class="strengths">Strength: Strong QB Play</div>
+            </div>
+            <div class="strengths">
+                <strong>Strengths:</strong> Strong QB play, Good RB depth
+            </div>
+            <div class="weaknesses">
+                <strong>Weaknesses:</strong> Weak WR matchup 
+            </div>
+            
+            <div class="matchup-header">
+                <div class="opponent-name">VS Team B</div>
+                <div class="strengths">Strength: Strong Defense</div>
+            </div>
+            <div class="strengths">
+                <strong>Strengths:</strong> Strong defense, Good WR play
+            </div>
+            <div class="weaknesses">
+                <strong>Weaknesses:</strong> Poor QB play
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>🏁 Lineup Recommendations</h2>
+            
+            <div class="recommendations">
+                <div class="rec-card">
+                    <div class="rec-title">✅ Best Starters</div>
+                    <ul class="player-list">
+                        <li>Player 1 - QB - <span class="trend-up">+2.5 pts</span></li>
+                        <li>Player 2 - RB - <span class="trend-up">+3.2 pts</span></li>
+                        <li>Player 3 - WR - <span class="trend-up">+1.8 pts</span></li>
+                        <li>Player 4 - TE - <span class="trend-up">+0.9 pts</span></li>
+                    </ul>
+                </div>
+                
+                <div class="rec-card">
+                    <div class="rec-title">😴 Bench Players</div>
+                    <ul class="player-list">
+                        <li>Player 5 - RB - <span class="trend-down">-0.5 pts</span></li>
+                        <li>Player 6 - WR - <span class="trend-down">-1.2 pts</span></li>
+                    </ul>
+                </div>
+                
+                <div class="rec-card">
+                    <div class="rec-title">🚀 Waiver Targets</div>
+                    <ul class="player-list">
+                        <li>Top Target A - QB - <span class="trend-up">+4.3 pts</span></li>
+                        <li>Top Target B - RB - <span class="trend-up">+3.1 pts</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p><strong>Fantasy Football AI Advisor v1.0</strong></p>
+            <p>Your intelligent assistant for championship fantasy success!</p>
+        </footer>
+    </div>
+</body>
+</html>
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h2 {
+            color: #2a5298;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #1e3c72;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2a5298;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .matchup-card {
+            margin-bottom: 25px;
+        }
+        
+        .matchup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .opponent-name {
+            font-size: 1.3em;
+            color: #1e3c72;
+            font-weight: bold;
+        }
+        
+        .strengths {
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .weaknesses {
+            background: linear-gradient(to right, #F44336, #E91E63);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        
+        .recommendations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .rec-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .rec-title {
+            color: #2a5298;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .player-list {
+            list-style-type: none;
+        }
+        
+        .player-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .player-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .trend-up { color: #4CAF50; font-weight: bold; }
+        .trend-down { color: #F44336; font-weight: bold; }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: white;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏈 Fantasy Football AI Advisor</h1>
+            <p class="subtitle">Intelligent Team Analysis & Recommendations</p>
+            <div class="generated-date">Report Generated: {{current_date}}</div>
+        </header>
